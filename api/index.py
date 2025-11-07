@@ -46,7 +46,7 @@ chat_sessions = {}
 @app.route("/")
 def home():
     """Serve the chat UI"""
-    return render_template("chat.html")
+    return render_template("index.html")
 
 @app.route("/health", methods=["GET"])
 def health():
@@ -56,8 +56,8 @@ def health():
         "api_key_loaded": bool(GEMINI_API_KEY)
     })
 
-@app.route("/chat", methods=["POST"])
-def chat():
+@app.route("/index", methods=["POST"])
+def index_route():
     """Chat endpoint (no history)"""
     try:
         if model is None:
@@ -124,3 +124,7 @@ if __name__ == "__main__":
     print(f"🌐 Running at http://localhost:5000 using model: {MODEL_NAME}")
     print("="*60)
     app.run(host="0.0.0.0", port=5000)
+
+
+def handler(request, *args, **kwargs):
+    return app(request.environ, request.start_response)

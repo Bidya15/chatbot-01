@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const historyList = document.getElementById("chatHistory");
 
   // --- API Endpoint ---
-  const API_URL = "http://localhost:5000/chat";
+  const API_URL = "http://localhost:5000/index";
 
   // --- Variables ---
   let isConnected = false;
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Connection Check ---
   async function checkConnection() {
     try {
-      const response = await fetch(API_URL.replace("/chat", "/"), {
+      const response = await fetch(API_URL.replace("/index", "/"), {
         method: "GET",
         mode: "cors",
       });
