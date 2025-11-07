@@ -124,7 +124,3 @@ if __name__ == "__main__":
     print(f"🌐 Running at http://localhost:5000 using model: {MODEL_NAME}")
     print("="*60)
     app.run(host="0.0.0.0", port=5000)
-
-
-def handler(request, *args, **kwargs):
-    return app(request.environ, request.start_response)
